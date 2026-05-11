@@ -1,0 +1,15 @@
+version: 2
+
+sources:
+  - name: olist_raw
+    database: inlaid-rig-495921-h3
+    schema: olist_raw
+    tables:
+      - name: orders
+      - name: order_items
+      - name: customers
+      - name: products
+      - name: sellers
+      - name: reviews
+      - name: payments
+      - name: product_category_translation

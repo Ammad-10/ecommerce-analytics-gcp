@@ -1,0 +1,21 @@
+
+target/
+dbt_packages/
+logs/
+
+# Python / local environments
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Credentials and secrets
+*.json
+dbt-key.json
+secrets/
+.env
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/

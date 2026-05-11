@@ -1,0 +1,79 @@
+version: 2
+
+models:
+  - name: dim_customers
+    description: Customer dimension with order history
+    columns:
+      - name: customer_id
+        tests:
+          - unique
+          - not_null
+      - name: customer_segment
+        tests:
+          - accepted_values:
+              arguments:
+                values:
+                  - returning
+                  - one_time
+                  - no_orders
+
+  - name: dim_products
+    description: Product dimension with sales metrics
+    columns:
+      - name: product_id
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_sellers
+    description: Seller dimension with performance metrics
+    columns:
+      - name: seller_id
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_dates
+    description: Calendar date dimension
+    columns:
+      - name: date_day
+        tests:
+          - unique
+          - not_null
+      - name: date_sk
+        tests:
+          - unique
+          - not_null
+
+  - name: fct_orders
+    description: Order fact table with revenue, payment, review, and delivery metrics
+    columns:
+      - name: order_id
+        tests:
+          - unique
+          - not_null
+      - name: customer_id
+        tests:
+          - relationships:
+              arguments:
+                to: ref('dim_customers')
+                field: customer_id
+
+  - name: fct_order_items
+    description: Order item fact table at one row per order item
+    columns:
+      - name: order_id
+        tests:
+          - not_null
+      - name: product_id
+        tests:
+          - relationships:
+              arguments:
+                to: ref('dim_products')
+                field: product_id
+      - name: seller_id
+        tests:
+          - relationships:
+              arguments:
+                to: ref('dim_sellers')
+                field: seller_id
